@@ -14,7 +14,7 @@
     "grapesjs": "0.21.11",
     "grapesjs-plugin-forms": "^2.0.6",
     "grapesjs-style-bg": "^2.0.2",
-    "next": "14.2.4",
+    "next": "15.5.29",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-gcolor-picker": "^1.3.3",
