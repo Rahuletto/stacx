@@ -13,10 +13,7 @@ interface CommandButton {
   disabled?: () => boolean;
 }
 
-export default function TopbarButtons({
-  className,
-  children
-}: React.HTMLAttributes<HTMLDivElement>) {
+export default function TopbarButtons({ children }: React.HTMLAttributes<HTMLDivElement>) {
   const editor = useEditor();
   const [, setUpdateCounter] = useState(0);
   const { Commands } = editor;
@@ -26,26 +23,26 @@ export default function TopbarButtons({
       iconPath: BiFont,
     },
     {
-      id: 'core:component-outline',
+      id: "core:component-outline",
       iconPath: RxBorderNone,
     },
     {
-      id: 'core:preview',
+      id: "core:preview",
       iconPath: BsEyeFill,
-      options: { target: '#root' },
+      options: { target: "#root" },
     },
     {
-      id: 'core:open-code',
+      id: "core:open-code",
       iconPath: HiOutlineCodeBracketSquare,
-    }
+    },
   ];
 
   useEffect(() => {
-    const cmdEvent = 'run stop';
-    const updateEvent = 'update';
+    const cmdEvent = "run stop";
+    const updateEvent = "update";
     const updateCounter = () => setUpdateCounter((value) => value + 1);
     const onCommand = (id: string) => {
-      cmdButtons.find((btn) => btn.id === id) && updateCounter();
+      if (cmdButtons.find((btn) => btn.id === id)) updateCounter();
     };
     editor.on(cmdEvent, onCommand);
     editor.on(updateEvent, updateCounter);
@@ -63,13 +60,10 @@ export default function TopbarButtons({
           key={cmd.id}
           type="button"
           className={
-            Commands.isActive(cmd.id) ? 'active' : '' +
-              (cmd.disabled?.() ? 'opacity-50' : '')
+            Commands.isActive(cmd.id) ? "active" : "" + (cmd.disabled?.() ? "opacity-50" : "")
           }
           onClick={() =>
-            Commands.isActive(cmd.id)
-              ? Commands.stop(cmd.id)
-              : Commands.run(cmd.id, cmd.options)
+            Commands.isActive(cmd.id) ? Commands.stop(cmd.id) : Commands.run(cmd.id, cmd.options)
           }
           disabled={cmd.disabled?.()}
         >

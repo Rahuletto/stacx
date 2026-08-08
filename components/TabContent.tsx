@@ -37,9 +37,7 @@ const tabItems = [
   },
 ];
 
-export default function Tabs({
-  className,
-}: React.HTMLAttributes<HTMLDivElement>) {
+export default function Tabs(_props: React.HTMLAttributes<HTMLDivElement>) {
   const [tab, setTab] = useState(3);
 
   return (
@@ -51,7 +49,7 @@ export default function Tabs({
             id={cmd.id}
             type="button"
             className={tab === cmd.i ? "active" : ""}
-            onClick={(e) => setTab(cmd.i)}
+            onClick={() => setTab(cmd.i)}
           >
             <cmd.icon />
           </button>
@@ -59,30 +57,20 @@ export default function Tabs({
       </div>
 
       <div style={tab == 0 ? { display: "inherit" } : { display: "none" }}>
-        <SelectorsProvider>
-          {(props) => <SelectorManager {...props} />}
-        </SelectorsProvider>
-        <StylesProvider>
-          {(props) => <StyleManager {...props} />}
-        </StylesProvider>
+        <SelectorsProvider>{(props) => <SelectorManager {...props} />}</SelectorsProvider>
+        <StylesProvider>{(props) => <StyleManager {...props} />}</StylesProvider>
       </div>
 
       <div style={tab == 1 ? { display: "inherit" } : { display: "none" }}>
-        <LayersProvider>
-          {(props) => <LayerManager {...props} />}
-        </LayersProvider>
+        <LayersProvider>{(props) => <LayerManager {...props} />}</LayersProvider>
       </div>
 
       <div style={tab == 2 ? { display: "inherit" } : { display: "none" }}>
-        <TraitsProvider>
-          {(props) => <TraitManager {...props} />}
-        </TraitsProvider>
+        <TraitsProvider>{(props) => <TraitManager {...props} />}</TraitsProvider>
       </div>
-      
+
       <div style={tab == 3 ? { display: "inherit" } : { display: "none" }}>
-        <BlocksProvider>
-          {(props) => <BlockManager {...props} />}
-        </BlocksProvider>
+        <BlocksProvider>{(props) => <BlockManager {...props} />}</BlocksProvider>
       </div>
     </>
   );

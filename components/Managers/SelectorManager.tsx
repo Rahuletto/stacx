@@ -1,5 +1,4 @@
 import { SelectorsResultProps } from "@grapesjs/react";
-import { FaPlus } from "react-icons/fa";
 import { CgClose } from "react-icons/cg";
 
 import { Dropdown } from "flowbite-react";
@@ -58,18 +57,20 @@ export default function SelectorManager({
       ) : (
         <div className="opacity-70">Select a component</div>
       )}
-      {selectors[0] && <div className="classbox">
-        <div className="selectors">
-          {selectors.map((selector) => (
-            <div key={selector.toString()} className="selector-badge">
-              <div>{selector.getLabel()}</div>
-              <button type="button" onClick={() => removeSelector(selector)}>
-                <CgClose />
-              </button>
-            </div>
-          ))}
+      {selectors[0] && (
+        <div className="classbox">
+          <div className="selectors">
+            {selectors.map((selector) => (
+              <div key={selector.toString()} className="selector-badge">
+                <div>{selector.getLabel()}</div>
+                <button type="button" onClick={() => removeSelector(selector)}>
+                  <CgClose />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>}
+      )}
       <hr />
     </div>
   );

@@ -8,10 +8,7 @@ interface StylePropertyFieldProps extends React.HTMLProps<HTMLDivElement> {
   trait: Trait;
 }
 
-export default function TraitPropertyField({
-  trait,
-  ...rest
-}: StylePropertyFieldProps) {
+export default function TraitPropertyField({ trait, ...rest }: StylePropertyFieldProps) {
   const editor = useEditor();
   const handleChange = (value: string) => {
     trait.setValue(value);
@@ -24,9 +21,11 @@ export default function TraitPropertyField({
   const handleButtonClick = () => {
     const command = trait.get("command");
     if (command) {
-      typeof command === "string"
-        ? editor.runCommand(command)
-        : command(editor, trait);
+      if (typeof command === "string") {
+        editor.runCommand(command);
+      } else {
+        command(editor, trait);
+      }
     }
   };
 
@@ -36,12 +35,7 @@ export default function TraitPropertyField({
   const valueWithDef = typeof value !== "undefined" ? value : defValue;
 
   let inputToRender = (
-    <input
-      placeholder={defValue}
-      value={value}
-      type="text"
-      onChange={onChange}
-    />
+    <input placeholder={defValue} value={value} type="text" onChange={onChange} />
   );
 
   switch (type) {
@@ -50,10 +44,7 @@ export default function TraitPropertyField({
         const traitProps = trait;
 
         inputToRender = (
-          <Dropdown
-            label={traitProps.attributes.name}
-            value={traitProps.getOptionId(valueWithDef)}
-          >
+          <Dropdown label={traitProps.attributes.name} value={traitProps.getOptionId(valueWithDef)}>
             {traitProps.getOptions() &&
               traitProps.getOptions().map((e) =>
                 e.label || (e.name as string) || (e.value as string) || e.id ? (
@@ -69,14 +60,11 @@ export default function TraitPropertyField({
                     key={e.id}
                     value={e.id || (e.value as string) || ""}
                   >
-                    {e.label ||
-                      (e.name as string) ||
-                      (e.value as string) ||
-                      e.id}
+                    {e.label || (e.name as string) || (e.value as string) || e.id}
                   </Dropdown.Item>
                 ) : (
                   <></>
-                )
+                ),
               )}
           </Dropdown>
         );
@@ -84,29 +72,19 @@ export default function TraitPropertyField({
       break;
     case "color":
       {
-        inputToRender = (
-          <PopoverPicker
-            color={value}
-            onChange={(v: string) => handleChange(v)}
-          />
-        );
+        inputToRender = <PopoverPicker color={value} onChange={(v: string) => handleChange(v)} />;
       }
       break;
     case "checkbox":
       {
         inputToRender = (
-          <Checkbox
-            checked={value}
-            onChange={(ev) => trait.setValue(ev.target.checked)}
-          />
+          <Checkbox checked={value} onChange={(ev) => trait.setValue(ev.target.checked)} />
         );
       }
       break;
     case "button":
       {
-        inputToRender = (
-          <button onClick={handleButtonClick}>{trait.getLabel()}</button>
-        );
+        inputToRender = <button onClick={handleButtonClick}>{trait.getLabel()}</button>;
       }
       break;
   }
