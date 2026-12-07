@@ -42,10 +42,10 @@
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "postcss": "^8",
+    "react-dom18": "npm:react-dom@18.3.1",
+    "react18": "npm:react@18.3.1",
     "tailwindcss": "^3.3.0",
     "typescript": "^5",
-    "vite": "8.3.0",
-    "react18": "npm:react@18.3.1",
-    "react-dom18": "npm:react-dom@18.3.1"
+    "vite": "8.3.3"
   }
 }
