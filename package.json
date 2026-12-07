@@ -9,31 +9,43 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
     "@grapesjs/react": "^1.0.0",
+    "@vinext/cloudflare": "^1.5.0",
     "flowbite-react": "0.10.1",
     "grapesjs": "0.21.11",
     "grapesjs-plugin-forms": "^2.0.6",
     "grapesjs-style-bg": "^2.0.2",
     "next": "15.5.29",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-gcolor-picker": "^1.3.3",
-    "react-icons": "5.2.1"
+    "react-icons": "5.2.1",
+    "vinext": "^1.4.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.0.1",
+    "cf": "^1.0.0-rc.7",
     "eslint": "^8",
     "eslint-config-next": "14.1.4",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "postcss": "^8",
     "tailwindcss": "^3.3.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "8.3.0",
+    "react18": "npm:react@18.3.1",
+    "react-dom18": "npm:react-dom@18.3.1"
   }
 }

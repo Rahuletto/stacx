@@ -1,3 +1,4 @@
+import "../react18-compat";
 import { useState, useEffect } from "react";
 import plugin from "grapesjs-style-bg";
 import "grapick/dist/grapick.min.css";

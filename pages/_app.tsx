@@ -1,3 +1,4 @@
+import "../react18-compat";
 import "@/styles/globals.css";
 import "@/styles/editor.css";
 import "@/styles/gjs.css";
